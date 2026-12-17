@@ -1,0 +1,98 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: black;
+    margin: 0;
+}
+
+main {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+h1 {
+    color: darkblue;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+}
+
+h2 {
+    color: lightblue;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid grey;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button {
+    background-color: darkblue;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.tasca {
+    border-left: 4px solid steelblue;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.tasca p {
+    text-align: left;
+}
+
+.tasca h3 {
+    margin-top: 0;
+}
+
+.resum {
+    display: flex;
+    justify-content: space-around;
+    background-color: lightblue;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.completada {
+    border-left: 4px solid green;
+}
+
+.completada h3 {
+    text-decoration: line-through;
+}
+
+.eliminar {
+    background-color: red;
+    margin-left: 10px;
+}
+
+.filtres {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filtres button {
+    background-color: steelblue;
+}
+
+.filtres .actiu {
+    background-color: darkblue;
+}
