@@ -1,11 +1,24 @@
 import fs from 'fs';
 import path from 'path';
 
-const fitxer = path.join(process.cwd(), 'tasks.json');
+export const dynamic = 'force-dynamic';
+
+// Ruta del fitxer de tasques
+const carpeta = process.env.RAILWAY_VOLUME_MOUNT_PATH || process.cwd();
+const fitxer = path.join(carpeta, 'tasks.json');
+
+// Crear el fitxer si no existeix
+function prepararFitxer() {
+    if (!fs.existsSync(fitxer)) {
+        fs.writeFileSync(fitxer, '[]');
+    }
+}
 
 // Obtenir les tasques
 export function GET() {
     try {
+        prepararFitxer();
+
         const dades = fs.readFileSync(fitxer, 'utf8');
         const tasques = JSON.parse(dades);
 
@@ -22,6 +35,8 @@ export function GET() {
 // Guardar les tasques
 export async function POST(request) {
     try {
+        prepararFitxer();
+
         const tasques = await request.json();
 
         if (!Array.isArray(tasques)) {
